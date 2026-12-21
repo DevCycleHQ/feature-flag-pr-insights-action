@@ -52,7 +52,7 @@ describe('run', () => {
 
         await action.run()
 
-        expect(core.setFailed).toBeCalledWith('Missing github token')
+        expect(core.setFailed).toHaveBeenCalledWith('Missing github token')
     })
 
     it('fails when unable to get octokit client', async () => {
@@ -60,7 +60,7 @@ describe('run', () => {
 
         await action.run()
 
-        expect(core.setFailed).toBeCalledWith('No octokit client')
+        expect(core.setFailed).toHaveBeenCalledWith('No octokit client')
     })
 
     it('exits and logs a warning when not run on pull request', async () => {
@@ -68,13 +68,13 @@ describe('run', () => {
 
         await action.run()
 
-        expect(core.warning).toBeCalledWith('Requires a pull request')
+        expect(core.warning).toHaveBeenCalledWith('Requires a pull request')
     })
 
     it('dvc diff command is executed with auth arguments when all are defined', async () => {
         await action.run()
 
-        expect(exec.getExecOutput).toBeCalledWith('dvc', [
+        expect(exec.getExecOutput).toHaveBeenCalledWith('dvc', [
             'diff',
             'origin/mock-base-branch...origin/mock-head-branch',
             '--format',
@@ -99,7 +99,7 @@ describe('run', () => {
 
             await action.run()
 
-            expect(exec.getExecOutput).toBeCalledWith('dvc', [
+            expect(exec.getExecOutput).toHaveBeenCalledWith('dvc', [
                 'diff',
                 'origin/mock-base-branch...origin/mock-head-branch',
                 '--format',
@@ -115,7 +115,7 @@ describe('run', () => {
 
         await action.run()
 
-        expect(exec.getExecOutput).toBeCalledWith('dvc', [
+        expect(exec.getExecOutput).toHaveBeenCalledWith('dvc', [
             'diff',
             'origin/mock-base-branch...origin/mock-head-branch',
             '--format',
@@ -151,18 +151,18 @@ describe('run', () => {
 
             await action.run()
 
-            expect(octokit.rest.issues.listComments).toBeCalledWith({
+            expect(octokit.rest.issues.listComments).toHaveBeenCalledWith({
                 owner: 'mock-owner',
                 repo: 'mock-repo',
                 issue_number: 1456,
             })
-            expect(octokit.rest.issues.createComment).toBeCalledWith({
+            expect(octokit.rest.issues.createComment).toHaveBeenCalledWith({
                 owner: 'mock-owner',
                 repo: 'mock-repo',
                 issue_number: 1456,
                 body: expect.stringContaining('Last Updated'),
             })
-            expect(octokit.rest.issues.updateComment).not.toBeCalled()
+            expect(octokit.rest.issues.updateComment).not.toHaveBeenCalled()
         },
     )
 
@@ -181,18 +181,18 @@ describe('run', () => {
 
             await action.run()
 
-            expect(octokit.rest.issues.listComments).toBeCalledWith({
+            expect(octokit.rest.issues.listComments).toHaveBeenCalledWith({
                 owner: 'mock-owner',
                 repo: 'mock-repo',
                 issue_number: 1456,
             })
-            expect(octokit.rest.issues.updateComment).toBeCalledWith({
+            expect(octokit.rest.issues.updateComment).toHaveBeenCalledWith({
                 owner: 'mock-owner',
                 repo: 'mock-repo',
                 comment_id: 'exisitng-comment-id',
                 body: expect.stringContaining('Last Updated'),
             })
-            expect(octokit.rest.issues.createComment).not.toBeCalled()
+            expect(octokit.rest.issues.createComment).not.toHaveBeenCalled()
         },
     )
 
@@ -208,9 +208,9 @@ describe('run', () => {
 
         await action.run()
 
-        expect(octokit.rest.issues.deleteComment).not.toBeCalled()
-        expect(octokit.rest.issues.updateComment).not.toBeCalled()
-        expect(octokit.rest.issues.createComment).not.toBeCalled()
+        expect(octokit.rest.issues.deleteComment).not.toHaveBeenCalled()
+        expect(octokit.rest.issues.updateComment).not.toHaveBeenCalled()
+        expect(octokit.rest.issues.createComment).not.toHaveBeenCalled()
     })
 
     it('PR comment is removed if no changes exist and only-comment-on-change is true', async () => {
@@ -231,12 +231,12 @@ describe('run', () => {
 
         await action.run()
 
-        expect(octokit.rest.issues.deleteComment).toBeCalledWith({
+        expect(octokit.rest.issues.deleteComment).toHaveBeenCalledWith({
             owner: 'mock-owner',
             repo: 'mock-repo',
             comment_id: 'exisitng-comment-id',
         })
-        expect(octokit.rest.issues.updateComment).not.toBeCalled()
+        expect(octokit.rest.issues.updateComment).not.toHaveBeenCalled()
     })
 
     it('PR comment body includes output from CLI command', async () => {
@@ -246,7 +246,7 @@ describe('run', () => {
 
         await action.run()
 
-        expect(octokit.rest.issues.createComment).toBeCalledWith(
+        expect(octokit.rest.issues.createComment).toHaveBeenCalledWith(
             expect.objectContaining({
                 body: expect.stringContaining(
                     `${cliOutput} \n\n Last Updated:`,
